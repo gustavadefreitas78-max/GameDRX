@@ -1,0 +1,115 @@
+<!-- arquivo: index.html -->
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>Stradale Imóveis - Mercado Imobiliário de Luxo</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          colors: {
+            stradale: {
+              dark: '#0b1311',
+              card: '#131e1b',
+              border: '#1f332c',
+              green: '#10b981',
+              accent: '#34d399',
+              gold: '#f59e0b'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="bg-stradale-dark text-white font-sans antialiased select-none pb-24">
+
+  <!-- TOP HEADER -->
+  <header class="sticky top-0 z-50 bg-stradale-card/95 backdrop-blur border-b border-stradale-border px-4 py-2.5 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="flex items-center gap-1.5 bg-stradale-dark px-3 py-1.5 rounded-xl border border-stradale-border">
+        <i class="fa-solid fa-vault text-stradale-green text-sm"></i>
+        <div>
+          <div class="text-[10px] text-gray-400 uppercase tracking-wider font-medium">Caixa</div>
+          <div id="header-caixa" class="text-sm font-bold text-white">R$ 598,9 mi</div>
+        </div>
+      </div>
+    </div>
+    
+    <div class="flex items-center gap-1.5 bg-stradale-dark px-3 py-1.5 rounded-xl border border-stradale-border">
+      <i class="fa-solid fa-cube text-stradale-gold text-sm"></i>
+      <div>
+        <div class="text-[10px] text-gray-400 uppercase tracking-wider font-medium">Tijolos</div>
+        <div id="header-pistoes" class="text-sm font-bold text-stradale-gold">15,4 mil</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- SUB-HEADER -->
+  <div id="sub-header" class="bg-stradale-card border-b border-stradale-border px-4 py-2 flex items-center justify-between text-xs">
+    <div class="flex items-center gap-2">
+      <span class="text-stradale-green font-bold">// 01 / OPERAÇÃO</span>
+      <span id="player-level" class="bg-stradale-green/20 text-stradale-green px-2 py-0.5 rounded font-semibold">Nível 8</span>
+    </div>
+    <button onclick="openProfileModal()" class="text-gray-300 hover:text-white flex items-center gap-1">
+      <i class="fa-solid fa-user-gear"></i> <span id="player-name">dieshtx416</span>
+    </button>
+  </div>
+
+  <!-- MAIN APP CONTAINER -->
+  <main id="app-content" class="max-w-md mx-auto p-4"></main>
+
+  <!-- BOTTOM NAVIGATION BAR -->
+  <nav class="fixed bottom-0 left-0 right-0 bg-stradale-card border-t border-stradale-border px-2 py-2 flex justify-around items-center z-50 max-w-md mx-auto">
+    <button onclick="switchTab('mercado')" data-tab="mercado" class="nav-btn flex flex-col items-center text-stradale-green transition">
+      <div class="w-8 h-8 rounded-full bg-stradale-green/10 flex items-center justify-center mb-1">
+        <i class="fa-solid fa-store text-sm"></i>
+      </div>
+      <span class="text-[10px] font-medium">Mercado</span>
+    </button>
+    <button onclick="switchTab('chat')" data-tab="chat" class="nav-btn flex flex-col items-center text-gray-400 hover:text-white transition relative">
+      <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center mb-1">
+        <i class="fa-solid fa-comments text-sm"></i>
+      </div>
+      <span class="text-[10px] font-medium">Chat</span>
+    </button>
+    <button onclick="switchTab('vendas')" data-tab="vendas" class="nav-btn flex flex-col items-center text-gray-400 hover:text-white transition">
+      <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center mb-1">
+        <i class="fa-solid fa-handshake text-sm"></i>
+      </div>
+      <span class="text-[10px] font-medium">Vendas</span>
+    </button>
+    <button onclick="switchTab('pistoes')" data-tab="pistoes" class="nav-btn flex flex-col items-center text-gray-400 hover:text-white transition">
+      <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center mb-1">
+        <i class="fa-solid fa-cubes text-sm"></i>
+      </div>
+      <span class="text-[10px] font-medium">Tijolos</span>
+    </button>
+    <button onclick="switchTab('loja')" data-tab="loja" class="nav-btn flex flex-col items-center text-gray-400 hover:text-white transition">
+      <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center mb-1">
+        <i class="fa-solid fa-building text-sm"></i>
+      </div>
+      <span class="text-[10px] font-medium">Loja</span>
+    </button>
+    <button onclick="switchTab('club')" data-tab="club" class="nav-btn flex flex-col items-center text-gray-400 hover:text-white transition">
+      <div class="w-8 h-8 rounded-full bg-white/5 flex items-center justify-center mb-1">
+        <i class="fa-solid fa-trophy text-sm"></i>
+      </div>
+      <span class="text-[10px] font-medium">Club</span>
+    </button>
+  </nav>
+
+  <div id="toast" class="fixed top-20 left-1/2 -translate-x-1/2 bg-stradale-green text-stradale-dark px-4 py-2 rounded-xl font-bold shadow-lg z-50 hidden transition-all duration-300"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="js/config.js"></script>
+  <script src="js/data.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
